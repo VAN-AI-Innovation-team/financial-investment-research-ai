@@ -30,3 +30,6 @@ __pycache__/
 .mypy_cache/
 .DS_Store
 *.log
+
+# 연구 데이터는 자동매매 서비스의 빌드 컨텍스트에서 제외한다.
+ocr_vision/

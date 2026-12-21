@@ -1,0 +1,6 @@
+# Snapshot used for rendering and verification with Python 3.12
+pymupdf==2.3
+Pillow==13.0.0
+# Optional, only for rebuilding NVIDIA samples
+h5py>=3.10
+requests>=2.31

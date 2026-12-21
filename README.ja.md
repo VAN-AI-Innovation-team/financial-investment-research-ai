@@ -2,6 +2,8 @@
 
 # buylow
 
+[VAN 金融文書の OCR・画像認識の調査資料](./ocr_vision/README.md) · [元データの入手方法](./ocr_vision/DOWNLOADS.md)（韓国語）
+
 ![buylow ダッシュボード総合画面](screenshots/overview.png)
 
 **韓国株式（KOSPI・KOSDAQ）の自動売買戦略をコードなしで構築し、過去データでバックテストし、実取引まで動かす個人向けツールキット。**

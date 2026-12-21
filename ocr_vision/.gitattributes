@@ -1,0 +1,7 @@
+# SHA-256 검증 시 OS별 줄바꿈 변환을 방지한다.
+*.csv -text whitespace=cr-at-eol
+*.jsonl -text
+*.json -text
+*.pdf binary
+*.jpg binary
+*.png binary

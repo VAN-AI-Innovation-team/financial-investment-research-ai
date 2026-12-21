@@ -1,0 +1,59 @@
+{
+  "engine": "tesseract 5.3.4",
+  "language": "kor+eng",
+  "psm": 6,
+  "dpi": 216,
+  "normalization": "NFC, remove whitespace",
+  "all": {
+    "n": 201,
+    "correct": 151,
+    "exact_match": 0.75124,
+    "edits": 143,
+    "characters": 1510,
+    "cer": 0.0947
+  },
+  "header": {
+    "n": 24,
+    "correct": 11,
+    "exact_match": 0.45833,
+    "edits": 40,
+    "characters": 135,
+    "cer": 0.2963
+  },
+  "number": {
+    "n": 123,
+    "correct": 119,
+    "exact_match": 0.96748,
+    "edits": 4,
+    "characters": 610,
+    "cer": 0.00656
+  },
+  "text": {
+    "n": 54,
+    "correct": 21,
+    "exact_match": 0.38889,
+    "edits": 99,
+    "characters": 765,
+    "cer": 0.12941
+  },
+  "%p": {
+    "n": 28,
+    "correct": 24,
+    "exact_match": 0.85714,
+    "edits": 4,
+    "characters": 183,
+    "cer": 0.02186
+  },
+  "%": {
+    "n": 28,
+    "correct": 28,
+    "exact_match": 1.0,
+    "edits": 0,
+    "characters": 127,
+    "cer": 0.0
+  },
+  "weights_sha256": {
+    "kor": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+    "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  }
+}
