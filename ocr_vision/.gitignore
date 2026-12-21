@@ -1,0 +1,9 @@
+# 개인 문서와 로컬 재생성 결과
+/private/
+/van_review/
+/baseline/predictions.jsonl
+/sources/
+/rebuilt/
+*.tar
+*.zip
+*.joblib

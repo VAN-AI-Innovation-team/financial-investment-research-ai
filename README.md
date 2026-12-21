@@ -2,6 +2,8 @@
 
 # buylow
 
+[VAN 금융 문서 OCR·비전 연구 자료](./ocr_vision/README.md) · [원본 데이터 다운로드 안내](./ocr_vision/DOWNLOADS.md)
+
 ![buylow 종합 화면](screenshots/overview.png)
 
 **한국 주식(KOSPI·KOSDAQ) 자동매매 전략을 코드 없이 구성하고, 과거 데이터로 백테스트하고, 실거래까지 돌리는 개인용 툴킷.**

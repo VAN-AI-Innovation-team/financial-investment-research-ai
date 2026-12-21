@@ -2,6 +2,8 @@
 
 # buylow
 
+[VAN financial document OCR and vision research](./ocr_vision/README.md) · [Source data downloads](./ocr_vision/DOWNLOADS.md) (Korean)
+
 ![buylow dashboard overview](screenshots/overview.png)
 
 **A personal toolkit to build Korean-equity (KOSPI·KOSDAQ) automated trading strategies without code, backtest them on historical data, and run them live.**

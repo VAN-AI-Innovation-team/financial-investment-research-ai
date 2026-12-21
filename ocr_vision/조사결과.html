@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAN · 금융 문서 OCR·비전 학습 데이터 조사 | 김수용</title>
+<style>
+:root{--ink:#122943;--green:#006b58;--muted:#53677b;--line:#d4dfe3;--paper:#fff;--blue:#155989}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f5;color:var(--ink);font:16px/1.78 "Pretendard","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em}
+main{max-width:1030px;margin:30px auto 50px;background:var(--paper);padding:40px 64px 52px;border-top:6px solid var(--ink);box-shadow:0 3px 28px #1229430a}
+header{display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand{font:800 20px Arial,sans-serif;letter-spacing:.09em;color:var(--green)}.chip{font-size:12px;border:1px solid var(--line);padding:3px 9px;margin-left:12px;font-weight:500}
+h1,h2,h3{line-height:1.38;margin:0;color:var(--ink);letter-spacing:-.045em}h1{font-size:clamp(27px,4.3vw,40px);margin:32px 0 12px}h2{font-size:24px;margin:40px 0 15px;padding-top:18px;border-top:2px solid var(--ink)}h3{font-size:18px;margin:22px 0 10px}
+.lead{font-size:18px;line-height:1.72;margin:10px 0 25px;max-width:805px}
+a{color:var(--blue);text-decoration:underline;text-decoration-color:#94b6c9;text-underline-offset:3px}
+a:hover{color:var(--green)}strong{color:var(--green)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);background:#eaf5f1;border-top:1px solid #b6d6cc;border-bottom:1px solid #b6d6cc;padding:20px 4px;margin:0 0 19px}
+.facts>div{padding:0 22px}.facts>div+div{border-left:1px solid #b6d6cc}
+.facts b{display:block;font:700 34px/1.15 Arial,sans-serif;color:var(--green);font-variant-numeric:tabular-nums}
+.facts span{display:block;font-size:14px;font-weight:600;margin-top:6px}
+.meta,small,figcaption{font-size:13px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 24px;font-weight:600;font-size:14px}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 14px}
+figure{border:1px solid var(--line);margin:0;padding:16px 20px}
+figure img{max-height:45px;max-width:100%;object-fit:contain;display:block;margin:14px 0 9px}
+figure b{font-size:17px}figure p{margin:4px 0;font-size:15px}figure em{font-style:normal;color:#963918;font-weight:700}
+h2+table{margin-top:16px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;margin:15px 0 20px}
+th,td{border-bottom:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}
+th{background:#edf2f5;font-size:13px;color:#3a526b}td:first-child{font-weight:600;min-width:98px}td:nth-child(2){width:26%}
+tr:nth-child(even) td{background:#f9fbfc}code{font: .92em/1.5 ui-monospace,Consolas,monospace;background:#f0f4f5;padding:2px 4px;border-radius:3px;word-break:break-all}
+pre{background:#f0f4f5;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{padding:0}
+p,ul,ol{margin:12px 0}li{margin:7px 0}ul,ol{padding-left:23px}li::marker{color:var(--green);font-weight:700}
+details{margin:18px 0;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:650;color:var(--green)}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:15px;color:var(--muted);font-size:13px}
+@media(max-width:750px){main{padding:22px 18px;margin:0}.chip{display:none}header{font-size:11px}.lead{font-size:16px}.facts>div{padding:0 9px}.facts b{font-size:24px}.facts span{font-size:12px}.evidence{grid-template-columns:1fr}h2{font-size:21px}table{font-size:13px}th,td{padding:9px 5px}td:first-child{min-width:0}body{font-size:15px}}
+@media print{body{background:white;font-size:10pt}main{max-width:none;margin:0;box-shadow:none;padding:0}h1{font-size:22pt}h2{font-size:15pt;break-after:avoid}tr,figure,.facts{break-inside:avoid}th,td{padding:6px}table{font-size:9pt}a{color:inherit}.links{display:none}details{display:none}}
+</style></head><body><main>
+<header><div><span class="brand">VAN</span><span class="chip">금융 문서 연구 · 공개 자료</span></div>
+<div>김수용 &nbsp; / &nbsp; 2026. 12. 21.</div></header>
+<h1>금융 문서 OCR·비전 학습 데이터 조사</h1>
+<p class="lead">국내 기업활동조사 두 발행본에서 <strong>실제 표 이미지와 정답을 확보했다.</strong> PDF에 보이는 글자를 HWPX의 셀 값과 대조했다. 팀 리포트와 리츠 투자보고서는 판독 오류를 확인할 수 있도록 학습 자료에서 분리했다.</p>
+<div class="facts">
+<div><b>2,489</b><span>중복 제거한 OCR 이미지·정답 쌍</span></div>
+<div><b>2,520</b><span>표 20쪽에서 만든 질문</span></div>
+<div><b>48</b><span>인포그래픽 2쪽에서 만든 질문</span></div></div>
+<div class="links"><a href="catalog.csv">공개 출처 14건과 확보 상태 ↓</a><a href="#guide">데이터 사용법</a><a href="#sources">원본 다운로드</a><a href="#checks">공시 검산</a><a href="train/pages/survey2024_p27.png">공개 표 예시 ↗</a><a href="train/pages/survey2024_p05.png">차트 예시 ↗</a></div>
+<h2>우선 보강할 부분은 열 이름과 단위다</h2>
+<p>VAN 리포트에서 미리 잘라낸 셀 201개 중 151개를 기존 OCR이 정확히 읽었다. 머리글은 24개 중 11개만 맞았다. 숫자 오독 4건은 모두 퍼센트포인트를 나타내는 <strong>%p</strong>에서 발생했다.</p>
+<div class="evidence">
+<figure><figcaption>공개 학습 예시 · 2024년 제조업 매출액</figcaption>
+<img src="train/crops/survey2024_p27_r02_c8.png" alt="제조업 매출액 셀"><p>정답 <b>1,972.7</b> &nbsp; / &nbsp; 단위 <b>조원</b></p></figure>
+<figure><figcaption>공개 학습 예시 · 2024년 제조업 매출액 증감률</figcaption>
+<img src="train/crops/survey2024_p27_r02_c9.png" alt="제조업 매출액 증감률 셀"><p>정답 <b>5.7</b> &nbsp; / &nbsp; 단위 <b>%</b></p></figure>
+</div>
+<p><strong>추가 확보 제안</strong> &nbsp; 한영 약어와 단위가 함께 나오는 리포트를 추가 확보한다. AI Hub에서는 <a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71709">경제 표 74,301건</a>과 <a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71812">재정금융 질의응답 11,085쌍</a>을 우선 신청한다. 두 자료 모두 아직 받지 않았다.</p>
+<h2>지금 사용할 수 있는 데이터</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th style="text-align: right;">실제 확보량</th>
+<th>무엇을 확인할 수 있나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="train/ocr_unique.jsonl">공개 표 OCR</a></td>
+<td style="text-align: right;">2,489쌍</td>
+<td>숫자 2,385개와 업종명 104개. 셀 이미지에서 문자열 읽기</td>
+</tr>
+<tr>
+<td><a href="train/tables.jsonl">표 구조</a>와 <a href="train/qa.jsonl">표 질문</a></td>
+<td style="text-align: right;">20쪽·2,520문항</td>
+<td>업종과 연도를 찾아 값·증감률·단위 구분</td>
+</tr>
+<tr>
+<td><a href="train/chart_qa.jsonl">차트 질문</a></td>
+<td style="text-align: right;">2쪽·48문항</td>
+<td>추이 그래프와 산업별 막대에서 수치·단위 읽기</td>
+</tr>
+<tr>
+<td><a href="nvidia_ko_train/README.md">한국어 합성 OCR</a></td>
+<td style="text-align: right;">5장·93행</td>
+<td>배경과 글꼴이 다른 한글·숫자 혼합 예시</td>
+</tr>
+<tr>
+<td><a href="reits_eval/README.md">리츠 외부 평가</a></td>
+<td style="text-align: right;">9쪽·747개 검사</td>
+<td>표 관계 689개, 문장 54개, 머리말·꼬리말 4개. 표에서 18문항도 선별</td>
+</tr>
+</tbody>
+</table>
+<p>표 OCR과 표 질문은 같은 셀을 사용한다. 리츠 18문항도 기존 검사에 포함된 셀에서 만들었다. 행 수나 질문 수를 독립 문서 수로 더하면 실제 규모가 과장된다. <strong>공개 통계 2종은 같은 계열의 서식이며, 잘라낸 OCR 정답에 등장하는 문자는 총 64종이다.</strong> 첫 실험과 오류 분석에 적합하지만 한국어 금융 문서 전반을 학습하기에는 부족하다.</p>
+<h2>같은 숫자를 읽어도 단위와 발행본이 중요하다</h2>
+<p><a href="https://mods.go.kr/board.es?act=view&amp;bid=234&amp;list_no=434236&amp;mid=a10301010000">통계청 2023년판</a>과 <a href="https://mods.go.kr/board.es?act=view&amp;bid=234&amp;list_no=442417&amp;mid=a10301010000">국가데이터처 2024년판</a>에서 각각 통계표 10쪽과 인포그래픽 1쪽을 골랐다. 두 PDF 표지의 <a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a> 표시를 확인했다. <a href="train/NOTICE.md">출처 및 가공 내역</a>을 함께 보존한다.</p>
+<table>
+<thead>
+<tr>
+<th>실제 입력</th>
+<th>확인한 정답</th>
+<th>주의할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="train/pages/survey2024_p27.png">2024년판 27쪽</a> 제조업의 2024년 매출액</td>
+<td>1,972.7조원</td>
+<td>같은 행 오른쪽의 5.7은 증감률(%)이다.</td>
+</tr>
+<tr>
+<td><a href="train/pages/survey2024_p05.png">같은 판 5쪽</a> 산업별 그래프의 제조업 매출액</td>
+<td>1,973조원</td>
+<td>그래프가 반올림해 표시한 숫자를 정답으로 쓴다.</td>
+</tr>
+<tr>
+<td><a href="train/pages/survey2023_p27.png">2023년판 27쪽</a>과 2024년판 27쪽의 2023년 전체 매출액(금융보험업 제외)</td>
+<td>각각 3,203.5조원과 3,203.8조원</td>
+<td>같은 질문에 발행본별로 답이 달라지는 경우가 112개다. 문서 ID와 발행일을 유지한다.</td>
+</tr>
+<tr>
+<td><a href="reits_eval/pdfs/국토교통부_리츠정보_투자보고서1%2041.pdf">리츠 투자보고서 제11기</a> 당기누적 당기순이익(손실)</td>
+<td>(480,644,705)원</td>
+<td>괄호는 음수 표시다. 최근 3개월 열과 누적 열을 구분한다.</td>
+</tr>
+</tbody>
+</table>
+<h2>VAN 리포트에서 확인한 OCR 오류</h2>
+<p>팀 내부 리포트 한 건의 표에서 셀 위치를 먼저 제공하고 Tesseract 5.3.4의 한국어·영어 인식기로 각 셀을 읽었다. 공백을 제거하고 한글을 NFC로 정규화했다. 부호·소수점·대소문자·단위는 그대로 채점했다.</p>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th style="text-align: right;">완전 일치</th>
+<th style="text-align: right;">일치율</th>
+<th style="text-align: right;">문자 오류율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체</td>
+<td style="text-align: right;">151 / 201</td>
+<td style="text-align: right;">75.1%</td>
+<td style="text-align: right;">9.5%</td>
+</tr>
+<tr>
+<td>숫자·기호</td>
+<td style="text-align: right;">119 / 123</td>
+<td style="text-align: right;">96.7%</td>
+<td style="text-align: right;">0.7%</td>
+</tr>
+<tr>
+<td>열 머리글</td>
+<td style="text-align: right;">11 / 24</td>
+<td style="text-align: right;">45.8%</td>
+<td style="text-align: right;">29.6%</td>
+</tr>
+<tr>
+<td>나머지 셀</td>
+<td style="text-align: right;">21 / 54</td>
+<td style="text-align: right;">38.9%</td>
+<td style="text-align: right;">12.9%</td>
+</tr>
+</tbody>
+</table>
+<p>일반 % 셀은 28개 모두 맞았고 %p 셀은 28개 중 24개를 맞혔다. <a href="baseline/metrics.json">OCR 집계</a>만 공개한다. 원문 PDF, 페이지와 셀 이미지, 질문별 정답 및 OCR 개별 예측은 제외했다. 원문을 보유한 팀원은 <a href="USAGE.md">로컬 재현 절차</a>로 다시 생성할 수 있다.</p>
+<p>이는 한 문서에서 위치를 알고 잘라낸 셀의 <strong>문자 인식</strong> 결과다. 표 탐지, 행·열 연결, 차트 이해, 투자 수익률은 측정하지 않았다. 이번 작업에서는 모델을 새로 학습하지 않았다.</p>
+<h2>추가 확보 순서</h2>
+<table>
+<thead>
+<tr>
+<th>순위</th>
+<th>자료와 공식 규모</th>
+<th>활용과 제약</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AI Hub <a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71709">표 이미지-텍스트 쌍</a> 중 경제 74,301건</td>
+<td>JPG와 HTML로 표 구조를 학습하고 JSON에서 병합표와 헤더를 선별한다. 문자별 좌표는 별도 작업이 필요하다.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AI Hub <a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71812">시각화 자료 질의응답</a> 중 재정금융 739문서·11,085쌍</td>
+<td>문서와 시각 요소를 연결한다. 생성 모델이 만든 답은 단위·기간부터 검수한다.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AI Hub <a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71706">차트 이미지-텍스트 쌍</a> 중 경제 64,334건</td>
+<td>축과 범례, 증감 방향을 읽는 데 쓴다. 주식 차트 전용 자료는 아니다.</td>
+</tr>
+<tr>
+<td>보조</td>
+<td>AI Hub <a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=632">금융업 특화 문서 OCR</a> 50,000장</td>
+<td>은행·보험 양식의 필기·인쇄체 검출용이다. 기업 분석표와 서식이 다르다.</td>
+</tr>
+<tr>
+<td>병행</td>
+<td><a href="https://huggingface.co/datasets/nvidia/OCR-Synthetic-Multilingual-v1">NVIDIA 한국어 합성 OCR</a> 훈련 1,814,994장</td>
+<td>CC BY 4.0. 5장만 받았다. 금액과 문구는 합성이므로 재무 사실로 사용하지 않는다.</td>
+</tr>
+</tbody>
+</table>
+<p>AI Hub 4건은 공개 명세를 확인한 신청 후보이며 원본을 신청하거나 받지 않았다. <a href="https://aihub.or.kr/intrcn/guid/usagepolicy.do">이용정책</a>에 따라 신청자 본인 확인과 목적 명시가 필요하다. 승인받지 않은 팀원에게 원본을 공유하거나 별도 합의 없이 국외로 반출하지 않는다. <a href="https://huggingface.co/datasets/schift-io/koocr-bench-v2">DART 회계표 평가셋 87쪽</a>은 제작자가 평가 전용으로 지정해 학습과 튜닝에서 제외한다.</p>
+<h2>기존 코드와 공시를 연결하는 방법</h2>
+<p>현재 매매 엔진은 <a href="../strategies/RuleStrategy.py">RuleStrategy</a>에서 가격·수급 등 지표를 만들고 <a href="../orchestrator/rules.py">규칙 평가기</a>로 사용자가 지정한 조합을 평가한다. 이 브랜치의 문서 자료는 매매 엔진과 분리돼 있다. 문서에서 추출한 수치를 새 지표로 쓰려면 종목과 공시 시점, 단위를 먼저 검증하고 과거 데이터에서 효과를 따로 평가해야 한다.</p>
+<ul>
+<li><strong>코드 저장소</strong> — <a href="https://github.com/VAN-AI-Innovation-team/financial-investment-research-ai/tree/774215ead400f3883b7cd22bedafb6bd485ee53f">VAN main</a>의 PNG 13개는 대시보드 화면이다. <a href="https://github.com/VAN-AI-Innovation-team/financial-investment-research-ai/blob/774215ead400f3883b7cd22bedafb6bd485ee53f/etl/fundamental.py">재무 ETL</a>은 PER·PBR·배당수익률을 처리한다. 다른 두 공개 브랜치에서도 문서·전사 쌍을 확인하지 못했다. <a href="https://github.com/browser-use/jev-ultrafast">Jev</a>는 페이지 요소를 골라 조작하는 브라우저 에이전트라 학습 데이터 목록에서 제외했다.</li>
+<li><strong>공시 원문</strong> — 텍스트층이 있으면 먼저 직접 추출하고, 이미지로만 존재하는 부분에 OCR을 적용한다. 리츠 9쪽 중 6쪽은 텍스트가 추출됐고 3쪽은 추출되지 않았다. <a href="paired_checks/README.md">삼성전자와 웹젠 검산</a>에서는 DART 표의 값 7개와 삼성전자 IR의 값 3개를 대조했다. 삼성전자 매출액의 표 단위는 백만원이지만 기본주당이익은 원이다. 웹젠은 게임매출액과 기타수익을 합쳐야 영업수익이 된다.</li>
+<li><strong>시점 관리</strong> — <a href="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&amp;apiId=2019001">공시검색</a>에서 정정 이력과 접수번호를 남기고 같은 접수번호의 <a href="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&amp;apiId=2019003">문서 원본</a>과 <a href="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS003&amp;apiId=2019019">XBRL</a>을 대조한다. <a href="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS003&amp;apiId=2019020">전체 재무제표</a>의 연결·별도, 당기·누적, 통화·배율을 구분한다. 공개 시각이 없으면 다음 거래일부터 사용하는 보수적 기준을 제안한다. 후발 정정값은 과거 시점에 소급하지 않는다.</li>
+</ul>
+<h2>후속 실험 제안</h2>
+<ol>
+<li>경제 표와 재정금융 질의응답 두 자료를 우선 신청할지, 승인받을 팀원과 저장 환경을 정한다.</li>
+<li>추가로 확보할 리포트는 같은 버전의 PDF·HTML·표 원본·차트 작성용 CSV를 묶어 관리한다.</li>
+<li>새 문서의 회사와 양식을 기준으로 학습·검증·평가를 나눈다. 같은 원문, 정정본, 잘라낸 셀을 한 그룹으로 둔다. 리츠 18문항은 값과 단위가 함께 맞은 비율을 기록하고, 텍스트 미추출 6문항은 따로 보고한다.</li>
+</ol><details id="guide"><summary>부록 A　데이터 사용법과 재현 절차</summary><p><a href="train/NOTICE.md">공개 학습 표본</a>, <a href="nvidia_ko_train/README.md">한국어 합성 OCR</a>, <a href="reits_eval/README.md">리츠 평가 자료</a>는 저장소에 포함돼 있다. <a href="DOWNLOADS.md">원본 다운로드 및 신청 조건</a>을 먼저 확인한다. 내부 리포트와 그 파생 자료는 저장소에 포함하지 않았다.</p>
+<h2>첫 번째 샘플 확인</h2>
+<p><code>ocr_vision</code>에서 실행한다. 각 JSONL의 경로는 해당 파일이 놓인 폴더 기준이다. 문자열로 저장한 금액·소수·기호를 숫자형으로 일괄 변환하지 않는다.</p>
+<pre><code class="language-python">import json
+from pathlib import Path
+from PIL import Image
+
+for name in [&quot;ocr_unique&quot;, &quot;qa&quot;, &quot;chart_qa&quot;]:
+    index = Path(&quot;train&quot;) / (name + &quot;.jsonl&quot;)
+    with index.open(encoding=&quot;utf-8&quot;) as f:
+        item = json.loads(next(f))
+    with Image.open(index.parent / item[&quot;image&quot;]) as image:
+        print(name, image.size, item.get(&quot;question&quot;, &quot;이미지 전사&quot;),
+              item.get(&quot;text&quot;, item.get(&quot;answer_raw&quot;)), item.get(&quot;unit&quot;, &quot;&quot;))
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>입력 → 정답</th>
+<th>해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="train/ocr_unique.jsonl">train/ocr_unique.jsonl</a></td>
+<td><code>image</code> → <code>text</code></td>
+<td>픽셀 크기와 RGB 바이트가 같은 이미지 311건을 중복 제거했다. OCR 인식용이다.</td>
+</tr>
+<tr>
+<td><a href="train/cells.jsonl">train/cells.jsonl</a></td>
+<td><code>image</code> → <code>bbox</code>, <code>text</code></td>
+<td>2,800개 위치를 모두 보존했다. <code>crop</code>은 동일 이미지 최초 파일을 참조할 수 있다. 출처는 파일명 대신 <code>doc_id</code>로 찾는다.</td>
+</tr>
+<tr>
+<td><a href="train/tables.jsonl">train/tables.jsonl</a></td>
+<td><code>image</code> → <code>rows</code>, <code>normalized_html</code></td>
+<td>표 제목은 <code>metric</code>, 첫 행은 연도와 단위를 합친 머리글이다. 원문 병합 구조를 그대로 재현하지 않는다.</td>
+</tr>
+<tr>
+<td><a href="train/qa.jsonl">train/qa.jsonl</a></td>
+<td><code>image</code>와 <code>question</code> → <code>answer_raw</code>, <code>unit</code></td>
+<td>표의 숫자 셀당 1문항. 자동 생성한 질문이다. <code>id</code>로 원래 셀을 찾는다.</td>
+</tr>
+<tr>
+<td><a href="train/chart_qa.jsonl">train/chart_qa.jsonl</a></td>
+<td><code>image</code>와 <code>question</code> → <code>answer_raw</code>, <code>unit</code></td>
+<td>두 인포그래픽의 화면 표기값을 확인해 작성했다. <code>region</code>은 영역 설명이다.</td>
+</tr>
+<tr>
+<td>로컬 전용 <code>van_review/cells.jsonl</code></td>
+<td><code>crop</code> → <code>text</code></td>
+<td>팀 리포트의 PDF 텍스트층에서 자동 추출했다. 페이지에서 차트 안의 글자는 이 파일에 포함되지 않는다.</td>
+</tr>
+<tr>
+<td>로컬 전용 <code>van_review/qa.jsonl</code></td>
+<td><code>image</code>와 <code>question</code> → <code>answer_raw</code></td>
+<td>표 질문의 입력은 전체 쪽, 차트 질문은 차트 조각이다. <code>kind</code>로 구분한다.</td>
+</tr>
+<tr>
+<td><a href="reits_eval/qa.jsonl">reits_eval/qa.jsonl</a></td>
+<td><code>pdfs/</code> 아래의 <code>pdf</code>와 <code>question</code> → <code>answer_raw</code>, <code>unit</code></td>
+<td>각 PDF의 1쪽을 렌더링한다. <code>source_cell_id</code>가 배포 원주석을 가리킨다.</td>
+</tr>
+<tr>
+<td><a href="nvidia_ko_train/train.jsonl">nvidia_ko_train/train.jsonl</a></td>
+<td><code>image</code> → <code>text</code>, <code>annotations</code></td>
+<td>배포자의 합성 이미지와 주석이다. <a href="nvidia_ko_train/README.md">독립 좌표 규격</a>에 유의한다.</td>
+</tr>
+</tbody>
+</table>
+<p><code>train</code>과 <code>van_review</code>의 페이지는 PDF 순서상 1쪽부터 센다. 표의 행·열은 0부터 센다. <code>bbox</code>는 해당 페이지 PNG의 왼쪽 위 원점에서 오른쪽과 아래로 증가하는 픽셀 좌표 <code>[x0, y0, x1, y1]</code>이며 끝 좌표는 포함하지 않는다. 공개 표는 글자 외곽에 3픽셀 여유를 더했다. VAN 표는 셀 전체의 경계다. NVIDIA의 <code>bbox</code>는 <code>[x, y, width, height]</code>다.</p>
+<h2>학습과 평가를 나누는 기준</h2>
+<ul>
+<li>원문 단위로 묶고 같은 회사·보고서 계열·정정본은 같은 분할에 둔다. 현재 공개 표 두 문서는 서식을 공유하므로 둘 다 학습 후보로만 둔다. 같은 셀이나 페이지를 무작위로 학습·평가에 섞지 않는다.</li>
+<li>질문을 모델에 보낼 때 이미지와 질문만 입력한다. 정답, 근거 좌표, 행·열 번호, 출처 메타데이터는 입력에서 뺀다. 동일 질문도 다른 버전의 원문에서는 답이 달라진다.</li>
+<li>OCR은 문자 오류율(문자 편집거리 합 ÷ 정답 문자 수 합), 숫자 완전 일치율과 부호·배율 오류를 기록한다. Vision은 표와 차트 각각 값과 단위가 모두 맞아야 정답으로 센다.</li>
+<li>표본은 숫자 위주다. 일반 한글 인식 학습에는 제목·머리글·한영 혼합 약어, 괄호 음수, <code>%p</code>, 억원·백만원처럼 배율이 다른 자료를 추가한다. DART 원문이나 IR에 없는 수치는 추정해 정답으로 넣지 않는다.</li>
+</ul>
+<h2>검증과 재현</h2>
+<p>다음 명령은 <code>ocr_vision</code> 기준이다. 이미 생성한 데이터는 Python 3와 Pillow만 있으면 오프라인으로 확인할 수 있다. 검증기는 셀 이미지의 픽셀과 표 텍스트, 질문의 정답 연결, 중복 이미지, OCR 결과 집계, 리츠와 합성 표본의 해시를 확인한다.</p>
+<pre><code class="language-bash">python tools/verify.py
+</code></pre>
+<p>새 환경에서 공개 원본을 다시 받아 렌더링하려면 아래 명령을 사용한다. 빌드 결과를 덮어쓰지 않도록 새 경로를 지정한다. Python 3.12에서 검증했다. 재현 도구는 이 세 문서의 체크섬·표 양식에 맞춰져 있다.</p>
+<pre><code class="language-bash">python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r tools/requirements.txt
+python tools/build.py --only train --out rebuilt --cache sources
+python reits_eval/prepare.py --rebuild rebuilt/reits_eval
+python nvidia_ko_train/prepare.py --rebuild rebuilt/nvidia_ko_train
+</code></pre>
+<p><code>build.py</code>는 원문 4파일(PDF·HWPX 각 2개)을 먼저 체크섬으로 확인한다. <a href="train/sources.jsonl">원문 기록</a>에 공개 링크와 해시가 있다. 재사용 시 무료 공개된 버전을 저장한 캐시를 지정해도 된다. <code>--only train</code>은 공개 자료만 처리한다.</p>
+<p>공개 표는 23~30쪽과 32~33쪽에서 HWPX의 두 줄 머리글과 빈 구분 행을 따로 처리했다. 행별로 PDF 글자를 위치순으로 읽고 XML 셀 문자열과 공백 제거 후 한 글자씩 비교했다. 둘이 다르면 작업을 중단한다. 두 형식은 같은 발행본에서 나온 것이므로 통계 자체의 사실성까지 검증하는 절차는 아니다.</p>
+<h2>팀 내부 리포트 재현</h2>
+<p>아래 단계는 기존 평가에 쓰인 원본 PDF를 가진 경우에만 실행한다. 공개 데이터 검증에는 필요 없다. 브랜치의 <code>ocr_vision/private/</code> 경로는 Git 추적에서 제외했다. 원문을 그 안에 <code>report.pdf</code>로 둔다. 기존 수작업 차트 주석 파일이 있다면 <code>private/labels/</code>에 <code>charts.jsonl</code>과 <code>qa.jsonl</code> 두 파일을 둔다.</p>
+<pre><code class="language-bash">python tools/build.py --only van_review --van private/report.pdf --out private
+python tools/baseline.py --review private/van_review --out private/baseline
+python tools/verify.py --private private
+</code></pre>
+<p>PDF만 사용하면 표 4개·셀 201개·표 질문 120개·그림 4개를 다시 만든다. 기존 수작업 차트 13문항도 복원하려면 첫 명령에 <code>--labels private/labels</code>를 추가한다. 각 출력 디렉터리는 새로 생성하므로 다시 실행할 때는 다른 빈 경로를 쓴다. 세 명령은 내부 파일을 외부 서비스에 전송하지 않는다.</p>
+<p><a href="baseline/metrics.json">인식 기준선</a>을 재현하려면 Tesseract 한국어·영어 언어팩이 필요하다. <code>tesseract</code>가 PATH에 있어야 한다. 실측 환경은 Ubuntu 24.04, Tesseract 5.3.4, kor·eng 패키지 4.1.0-2, 216dpi, PSM 6이다. 언어팩과 버전에 따라 점수가 달라질 수 있다. 리츠 재생성과 IR 대조에는 Poppler의 <code>pdftotext</code>도 필요하다.</p>
+<pre><code class="language-bash">python paired_checks/check.py --ir
+</code></pre>
+<h2>추가 확보 조건</h2>
+<p><a href="https://opendart.fss.or.kr/intro/terms.do">OpenDART 약관</a>을 지키고 인증키는 공유 파일에 넣지 않는다. 공공데이터포털의 <a href="https://www.data.go.kr/data/15060602/openapi.do">공시 원문</a>, <a href="https://www.data.go.kr/data/15060624/openapi.do">XBRL</a>, <a href="https://www.data.go.kr/data/15060626/openapi.do">전체 재무제표</a>는 이용허락범위 제한 없음으로 표시된다. <a href="https://www.data.go.kr/data/3075133/openapi.do">공시검색</a>과 기업 IR 등 별도 원자료의 이용조건을 각각 확인한다. 이번 검산에는 공개 HTML과 PDF 텍스트층을 사용했고 인증 API 호출이나 대규모 수집은 하지 않았다.</p>
+<p>AI Hub 신청 목적 초안은 다음과 같다.</p>
+<blockquote>
+<p>국내 금융·경제 문서의 표와 그래프에서 행·열, 계정명, 회계기간, 금액과 단위를 추출하는 한국어 OCR 및 문서 질의응답 모델을 연구합니다. 원문과 답변의 일치 여부를 검수하고 수치·부호·단위의 오류율을 평가합니다. 승인된 이용자와 저장 환경 안에서만 데이터를 처리하며 원본을 재배포하지 않습니다.</p>
+</blockquote></details><details id="sources"><summary>부록 B　데이터 다운로드와 신청</summary><p><strong>저장소에 포함된 표본은 바로 사용할 수 있다.</strong> 기업활동조사 표·차트, NVIDIA 한국어 합성 이미지 5장, 리츠 평가 문서 9쪽을 다시 받으려면 아래 원본을 사용한다. <a href="catalog.csv">출처별 확보 현황</a>과 <a href="USAGE.md">실행 및 검증 방법</a>도 함께 확인할 수 있다.</p>
+<h2>기업활동조사 원본 4개</h2>
+<p>동일한 발행본의 PDF와 HWPX를 짝지어야 한다. PDF에는 실제 지면이, HWPX에는 표의 행·열과 셀 값이 들어 있다. 이전 연도 수치는 다음 발행본에서 달라질 수 있다.</p>
+<table>
+<thead>
+<tr>
+<th>발행 기관과 자료</th>
+<th>발표일</th>
+<th>지면</th>
+<th>표 원본</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>통계청 <a href="https://mods.go.kr/board.es?act=view&amp;bid=234&amp;list_no=434236&amp;mid=a10301010000">2023년 기업활동조사 결과(잠정)</a></td>
+<td>2024-12-18</td>
+<td><a href="https://mods.go.kr/boardDownload.es?bid=234&amp;list_no=434236&amp;seq=7">PDF 받기</a></td>
+<td><a href="https://mods.go.kr/boardDownload.es?bid=234&amp;list_no=434236&amp;seq=9">HWPX 받기</a></td>
+</tr>
+<tr>
+<td>국가데이터처 <a href="https://mods.go.kr/board.es?act=view&amp;bid=234&amp;list_no=442417&amp;mid=a10301010000">2024년 기업활동조사 결과(잠정)</a></td>
+<td>2025-12-16</td>
+<td><a href="https://mods.go.kr/boardDownload.es?bid=234&amp;list_no=442417&amp;seq=12">PDF 받기</a></td>
+<td><a href="https://mods.go.kr/boardDownload.es?bid=234&amp;list_no=442417&amp;seq=11">HWPX 받기</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a>이 적용된다. 재사용할 때 <a href="train/NOTICE.md">기관·저작물·가공 내역</a>을 함께 표시한다. 파일별 SHA-256과 HWPX의 XML 경로는 <a href="train/sources.jsonl">원본 목록</a>에 있다.</p>
+<h2>한국어 OCR 학습과 독립 평가</h2>
+<table>
+<thead>
+<tr>
+<th>자료</th>
+<th>내려받기</th>
+<th>접근과 이용 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA <a href="https://huggingface.co/datasets/nvidia/OCR-Synthetic-Multilingual-v1">OCR-Synthetic-Multilingual-v1</a></td>
+<td><a href="https://huggingface.co/datasets/nvidia/OCR-Synthetic-Multilingual-v1/resolve/69696a1cc543ef3a0f8e9892a89c17293e915263/ko/train/train_000.h5">한국어 훈련 첫 파일</a> 전체는 약 10.9GB다. 5장만 필요하면 <a href="nvidia_ko_train/README.md">부분 다운로드 방법</a>을 쓴다.</td>
+<td>© NVIDIA Corporation, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 합성 숫자를 기업 실적으로 사용하지 않는다.</td>
+</tr>
+<tr>
+<td>국토교통부 <a href="https://www.data.go.kr/data/15134455/fileData.do">리츠 투자보고서</a></td>
+<td><a href="https://huggingface.co/datasets/ONTHEIT/KDoc-OCRBench-V2/tree/e94ba5be6b3c6ec4fed85b0789fc73395f6930fb">KDoc-OCRBench-V2 고정 버전</a>과 <a href="reits_eval/manifest.csv">9쪽별 다운로드 URL·해시</a></td>
+<td><a href="reits_eval/licenses.csv">선별한 PDF 9쪽</a>은 이용허락범위 제한 없음. 검사 주석은 © ONTHEIT, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 이 프로젝트에서는 평가에만 쓴다.</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/datasets/schift-io/koocr-bench-v2">KoOCR-Bench v2</a></td>
+<td>배포 페이지에서 <code>accounting_table</code>의 DART 공개 87쪽 확인</td>
+<td>배포자가 평가 전용으로 지정했다. 학습과 튜닝에서 제외한다. 저장소에 원본은 없다.</td>
+</tr>
+</tbody>
+</table>
+<p>CC BY 4.0 자료를 다시 배포할 때는 출처와 라이선스 링크, 변경 내역을 유지한다.</p>
+<h2>AI Hub에서 별도 신청할 자료</h2>
+<p>아래 4건은 공개 명세만 확인했다. 원본은 저장소에 포함하지 않았다. 각 링크에서 내국인 본인 확인과 이용 목적 등록을 거쳐 신청한다. <a href="https://aihub.or.kr/intrcn/guid/usagepolicy.do">AI Hub 이용정책</a>에 따라 승인된 범위에서만 사용한다. 미승인자에게 원본을 제공할 수 없으며 국외 반출에는 별도 합의가 필요하다.</p>
+<table>
+<thead>
+<tr>
+<th>신청 페이지</th>
+<th>우선 선별할 범위</th>
+<th>파일과 용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71709">표 이미지-텍스트 쌍</a></td>
+<td>경제 74,301건</td>
+<td>JPG·HTML·JSON으로 병합 셀과 열 머리글 학습</td>
+</tr>
+<tr>
+<td><a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71812">시각화 자료 질의응답</a></td>
+<td>재정금융 739문서·11,085쌍</td>
+<td>PDF·PNG·JSON으로 근거와 답 연결</td>
+</tr>
+<tr>
+<td><a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71706">차트 이미지-텍스트 쌍</a></td>
+<td>경제 64,334건</td>
+<td>JPG·JSON으로 축·범례·단위 인식</td>
+</tr>
+<tr>
+<td><a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=632">금융업 특화 문서 OCR</a></td>
+<td>은행·보험 양식 각 25,000장</td>
+<td>JPG·PNG와 JSON 좌표로 인쇄체·필기 검출</td>
+</tr>
+</tbody>
+</table>
+<h2>공시 원문과 검산 자료</h2>
+<ul>
+<li><strong>금융감독원 OpenDART</strong> — <a href="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&amp;apiId=2019001">공시검색</a>에서 접수번호를 찾은 뒤 같은 번호의 <a href="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&amp;apiId=2019003">공시 원문 XML</a>과 <a href="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS003&amp;apiId=2019019">재무제표 XBRL</a>을 요청한다. <a href="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS003&amp;apiId=2019020">전체 재무제표</a>의 접수번호와 연결·별도, 기간, 단위도 일치해야 한다. API에는 개인 인증키가 필요하다. <a href="https://opendart.fss.or.kr/intro/terms.do">이용약관</a>을 확인하고 키는 공개하지 않는다.</li>
+<li><strong>공정거래위원회</strong> — <a href="https://www.ftc.go.kr/www/selectBbsNttView.do?key=12&amp;bordCd=3&amp;searchCtgry=01,02&amp;nttSn=46408">2025년 공시대상기업집단 주식소유현황 분석·공개</a>의 <a href="https://www.ftc.go.kr/www/downloadBbsFile.do?atchmnflNo=51521">본문 PDF</a>와 <a href="https://www.ftc.go.kr/www/downloadBbsFile.do?atchmnflNo=51523">붙임 ZIP</a>에서 지분율 표를 확인할 수 있다. 공공누리 제1유형으로 출처를 표시하고, 가공 전에 인명·연락처와 제3자 자료를 확인한다.</li>
+<li><strong>기업 사례</strong> — <a href="https://images.samsung.com/kdp/ir/events/2024/2024_4Q_conference_kor.pdf#page=6">삼성전자 2024년 4분기 실적발표 6쪽</a>과 <a href="paired_checks/README.md">삼성전자·웹젠 공시 검산 기록</a>에서 단위 환산과 계정 합계를 확인할 수 있다. 기업 IR 원본은 링크만 제공한다. 학습·재배포 시 기업별 이용 조건을 확인한다.</li>
+</ul></details><details id="checks"><summary>부록 C　삼성전자·웹젠 공시 검산</summary><p>2026-12-21 기준으로 금융감독원 DART의 2024년 연결재무제표 2건에서 7개 값을 확인했다. 삼성전자 IR의 연간 수치 3개와 웹젠의 부분합 1개도 대조했다. <strong>검산용 표본</strong>으로, OCR 정확도나 학습 성능을 측정한 결과는 아니다. 원문 표와 PDF는 포함하지 않았다.</p>
+<h2>삼성전자에서 같은 숫자가 다르게 보이는 이유</h2>
+<p><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250311001085">사업보고서</a> · <a href="https://dart.fss.or.kr/report/viewer.do?rcpNo=20250311001085&amp;dcmNo=10392692&amp;eleId=21&amp;offset=374789&amp;length=20043&amp;dtd=dart4.xsd">Ⅲ-2-2 연결 손익계산서</a> · <a href="https://images.samsung.com/kdp/ir/events/2024/2024_4Q_conference_kor.pdf#page=6">2024년 4분기 IR 6쪽</a></p>
+<p>2025-03-11 접수된 제56기 사업보고서의 매출액 300,870,903백만원과 영업이익 32,725,961백만원을 각각 1,000,000으로 나눠 소수 첫째 자리까지 반올림하면 IR의 <strong>연간</strong> 300.9조원, 32.7조원과 일치한다. 기본주당이익 4,950원은 행에 적힌 ‘원’을 우선해야 한다. IR의 주당순이익도 4,950원이지만 같은 금액만으로 기본·희석 구분을 확정할 수 없다. IR 2쪽은 감사 전 자료임을 명시한다. 이후 공시값을 IR 발표일로 소급하지 않는다.</p>
+<h2>웹젠에서 ‘매출액’만 검색하면 놓치는 값</h2>
+<p><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250320000704">사업보고서</a> · <a href="https://dart.fss.or.kr/report/viewer.do?rcpNo=20250320000704&amp;dcmNo=10434674&amp;eleId=21&amp;offset=282785&amp;length=30817&amp;dtd=dart4.xsd">Ⅲ-2-2 연결 포괄손익계산서</a></p>
+<p>2025-03-20 접수된 제25기 표에서 게임매출액 214,344,905,179원과 기타수익(매출액) 402,127,074원의 합은 <strong>영업수익 214,747,032,253원</strong>이다. 게임매출액과 그 상위 용역 수익은 금액이 같아 둘 다 더하면 중복된다. 표의 계층과 열 머리글을 함께 보존해야 한다.</p>
+<h2>다시 확인하는 방법</h2>
+<p>이 폴더에서 인터넷에 연결한 뒤 실행한다. 기본 검사는 Python 3 표준 라이브러리로 DART 공개 HTML 두 곳의 표 제목, 회계기간, 행 이름, 단위와 값을 확인한다. IR 대조값은 CSV에서 읽는다. 두 번째 명령은 Poppler의 pdftotext로 IR 6쪽 텍스트층까지 확인한다.</p>
+<pre><code class="language-sh">python3 check.py
+python3 check.py --ir
+</code></pre>
+<p>실행 결과는 <code>DART 7/7 · 웹젠 부분합 1/1 · IR 환산 3/3 · IR PDF 3/3</code>이다. 접수번호와 두 문서의 표 구조를 고정한 검사다. 뷰어 주소나 PDF의 열 배치가 바뀌면 원문에서 해당 항목을 재확인한다. OpenDART 인증 API나 XBRL 파일은 사용하지 않았다.</p>
+<p><a href="paired_checks/finance_checks.csv">검산 CSV</a>의 키는 기업 고유번호, 접수번호, 연결 범위, 표 유형, 기수, 원문 계정명이다. 기업 고유번호와 종목코드는 앞의 0을 보존하도록 문자열로 읽는다. <code>display_value</code>는 표시값, <code>krw</code>는 원 단위 환산값이며 주당 항목은 <code>krw_unit</code>이 원/주다. IR 열이 비어 있으면 외부 IR과 비교하지 않은 항목이다. 모든 행은 <code>reference_only</code>로 분류했다. 공개 열람만으로 기업 IR 원본의 학습 및 재배포 권한을 가정하지 않는다.</p></details><footer>VAN 7-2 &nbsp; / &nbsp; 김수용 &nbsp; / &nbsp; 2026년 12월 21일 　·　첨부 자료는 브랜치 ZIP을 풀고 폴더 안에서 열 수 있습니다.</footer>
+</main><script>function expandTarget(){let el=document.getElementById(location.hash.slice(1));if(el&&el.tagName==="DETAILS"){el.open=true;el.scrollIntoView()}}window.addEventListener("hashchange",expandTarget);expandTarget();</script></body></html>
